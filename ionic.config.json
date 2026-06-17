@@ -1,0 +1,7 @@
+{
+  "name": "dimsum-project",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
