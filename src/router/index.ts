@@ -1,16 +1,41 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
-import { RouteRecordRaw } from 'vue-router';
-import HomePage from '../views/HomePage.vue'
+import { createRouter, createWebHistory } from '@ionic/vue-router'
 
-const routes: Array<RouteRecordRaw> = [
+import TabsPage from '../views/TabsPage.vue'
+import HomePage from '../views/HomePage.vue'
+import CartPage from '../views/CartPage.vue'
+import CheckoutPage from '../views/CheckoutPage.vue'
+import StatusPage from '../views/StatusPage.vue'
+
+const routes = [
   {
     path: '/',
-    redirect: '/home'
+    redirect: '/tabs/home'
   },
   {
-    path: '/home',
-    name: 'Home',
-    component: HomePage
+    path: '/tabs',
+    component: TabsPage,
+    children: [
+      {
+        path: '',
+        redirect: '/tabs/home'
+      },
+      {
+        path: 'home',
+        component: HomePage
+      },
+      {
+        path: 'cart',
+        component: CartPage
+      },
+      {
+        path: 'checkout',
+        component: CheckoutPage
+      },
+      {
+        path: 'status',
+        component: StatusPage
+      },
+    ]
   }
 ]
 
